@@ -55,4 +55,30 @@ export abstract class Produto {
     public set preco(preco: number) {
         this._preco = preco;
     }
+
+    public exibirInfo(): void {
+        console.log(`Código: ${this.codigo}`);
+        console.log(`Nome: ${this.nome}`);
+        console.log(`Tamanho: ${this.tamanho}`);
+        console.log(`Preço: R$ ${this.preco.toFixed(2)}`);
+        console.log(`Quantidade em estoque: ${this.quantidadeEstoque}`);
+        console.log('---------------------------');
+    }
+
+    public reduzirEstoque(quantidade: number): void {
+        if (quantidade <= this._quantidadeEstoque) {
+            this._quantidadeEstoque -= quantidade;
+            console.log(`Estoque atualizado! Nova quantidade: ${this._quantidadeEstoque}`);
+        } else {
+            console.log("Estoque insuficiente!");
+        }
+    }
+
+    public calcularPrecoFinal(): number {
+        return this.preco;
+    }
+
+    public validarEstoque(): boolean {
+        return this.quantidadeEstoque > 0;
+    }
 }
