@@ -16,24 +16,11 @@ export class CamisaTime extends Produto {
     public exibirInfo(): void {
         super.exibirInfo();
         console.log(`Time: ${this.time}`);
+        console.log('---------------------------\n');
     }
 
     public reduzirEstoque(quantidade: number): void {
         super.reduzirEstoque
-    }
-
-    public calcularPrecoFinal(): number {
-    let precoFinal = this.preco;
-
-    
-    if (this._time.toLowerCase() === "timea") {
-        precoFinal *= 0.9; 
-    }
-
-    precoFinal *= 1.05;
-
-    return precoFinal;
-        
     }
 
     public validarEstoque(): boolean {

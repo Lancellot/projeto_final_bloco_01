@@ -47,6 +47,7 @@ export abstract class Produto {
     }
 
     public exibirInfo(): void {
+        console.log('---------------------------');
         console.log(`Código: ${this.codigo}`);
         console.log(`Tamanho: ${this.tamanho}`);
         console.log(`Preço: R$ ${this.preco.toFixed(2)}`);
