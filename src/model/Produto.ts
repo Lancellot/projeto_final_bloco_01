@@ -1,16 +1,14 @@
 export abstract class Produto {
 
     private _codigo: number;
-    private _nome: string;
     private _tamanho: string;
     private _quantidadeEstoque: number;
     private _preco: number;
 
 
 
-    constructor(codigo: number, nome: string, tamanho: string, quantidadeEstoque: number, preco: number) {
+    constructor(codigo: number, tamanho: string, quantidadeEstoque: number, preco: number) {
         this._codigo = codigo;
-        this._nome = nome;
         this._tamanho = tamanho;
         this._quantidadeEstoque = quantidadeEstoque;
         this._preco = preco;
@@ -22,14 +20,6 @@ export abstract class Produto {
 
     public set codigo(codigo: number) {
         this._codigo = codigo;
-    }
-
-    public get nome() {
-        return this._nome;
-    }
-
-    public set nome(nome: string) {
-        this._nome = nome;
     }
 
     public get tamanho() {
@@ -58,7 +48,6 @@ export abstract class Produto {
 
     public exibirInfo(): void {
         console.log(`Código: ${this.codigo}`);
-        console.log(`Nome: ${this.nome}`);
         console.log(`Tamanho: ${this.tamanho}`);
         console.log(`Preço: R$ ${this.preco.toFixed(2)}`);
         console.log(`Quantidade em estoque: ${this.quantidadeEstoque}`);

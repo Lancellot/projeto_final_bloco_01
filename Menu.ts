@@ -1,13 +1,15 @@
 import readlinesync from 'readline-sync';
 import { Produto } from './src/model/Produto.ts';
+import { CamisaTime } from './src/model/CamisaTime.ts';
 
 
 
 export function main() {
 
-    let opcao: number;
+    let opcao, codigo, quantidade: number;
 
     
+    const produtos: Produto = new CamisaTime(1, 'M', 5, 299.99, 'internacional')
 
     while (true) {
         try {
@@ -19,15 +21,15 @@ export function main() {
             console.log("*****************************************************");
             console.log("                                                     ");
             console.log("            1 - Listar Todas as Camisas              ");
-            console.log("            2 - Ver Detalhes da Camisa               ");
-            console.log("            3 - Adicionar ao Carrinho                ");
-            console.log("            4 - Ver Carrinho                         ");
-            console.log("            5 - Finalizar Compra                     ");
-            console.log("            6 - Sair                                 ");
+            console.log("            2 - Adicionar ao Carrinho                ");
+            console.log("            3 - Remover do Carrinho                  ");
+            console.log("            3 - Ver Carrinho                         ");
+            console.log("            4 - Finalizar Compra                     ");
+            console.log("            5 - Sair                                 ");
             console.log("                                                     ");
             console.log("*****************************************************");
 
-            opcao = readlinesync.questionInt('\nEntre com a opção desejada: ');
+            opcao = readlinesync.questionInt('\nEntre com a opção desejada: \n');
 
             if (opcao == 6) {
                 console.log('\nCamisa Raiz Agradece sua visita!');
@@ -36,17 +38,20 @@ export function main() {
             }
             switch (opcao) {
                 case 1:
-                    console.log(`\n Voce digitou a ${opcao} esta na case 1`);
+                    produtos.exibirInfo();
                     keyPress()
                     break;
                 case 2:
-                    console.log(`\n Voce digitou a ${opcao} esta na case 2`);
+                    
+                    codigo = readlinesync.questionInt('\nDigite o condigo do protudo: ');
+                    quantidade = readlinesync.questionInt('\nDigite a quantidade desejada: ')
 
                     keyPress()
                     break;
                 case 3:
-                    console.log(`\n Voce digitou a ${opcao} esta na case 3`);
-
+                    codigo = readlinesync.questionInt('\nDigite o condigo do protudo: ');
+                    quantidade = readlinesync.questionInt('\nDigite a quantidade para ser removida: ');
+                    
                     keyPress()
                     break;
                 case 4:
@@ -55,7 +60,7 @@ export function main() {
                     keyPress()
                     break;
                 case 5:
-                    console.log(`\n Voce digitou a ${opcao} esta na case 6`);
+                    console.log(`\n Voce digitou a ${opcao} esta na case 5`);
 
                     keyPress()
                     break;
@@ -70,6 +75,10 @@ export function main() {
             keyPress();
         }
     }
+}
+
+function estoque(): void {
+
 }
 
 function sobre(): void {
