@@ -3,12 +3,10 @@ import { Produto } from './src/model/Produto.ts';
 import { CamisaTime } from './src/model/CamisaTime.ts';
 import { ProdutoController } from './src/controller/ProdutoController.ts';
 
-
 let produtoController: ProdutoController = new ProdutoController();
 
 export function main() {
     let opcao, codigo: number;
-
 
     inicializarEstoque();
 

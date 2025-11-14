@@ -4,9 +4,7 @@ export abstract class Produto {
     private _tamanho: string;
     private _quantidadeEstoque: number;
     private _preco: number;
-
-
-
+    
     constructor(codigo: number, tamanho: string, quantidadeEstoque: number, preco: number) {
         this._codigo = codigo;
         this._tamanho = tamanho;

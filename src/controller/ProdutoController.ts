@@ -43,7 +43,6 @@ export class ProdutoController implements ProdutoRepository {
         }
         return true;
     }
-
     
     removerDoCarrinho(codigo: number, quantidade: number): boolean {
         const itemCarrinho = this.listaCarrinho.find(p => p.codigo === codigo);
@@ -61,7 +60,7 @@ export class ProdutoController implements ProdutoRepository {
 
         return true;
     }
-    
+
     listarCarrinho(): void {
         if (this.listaCarrinho.length === 0) {
             console.log("Carrinho vazio!");
@@ -75,7 +74,6 @@ export class ProdutoController implements ProdutoRepository {
         return this.listaCarrinho.length > 0;
     }
 
-    
     finalizarCompra(): void {
             const total = this.listaCarrinho.reduce(
         (soma, item) => soma + item.preco,0
@@ -85,7 +83,6 @@ export class ProdutoController implements ProdutoRepository {
     this.listaCarrinho = [];
     }
 
-    
     gerarNumero(): number {
         return ++this.numero;
     }

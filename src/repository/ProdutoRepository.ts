@@ -13,6 +13,5 @@ export interface ProdutoRepository {
     temItensNoCarrinho(): boolean;
 
     finalizarCompra(): void;
-
     gerarNumero(): number;
 }
